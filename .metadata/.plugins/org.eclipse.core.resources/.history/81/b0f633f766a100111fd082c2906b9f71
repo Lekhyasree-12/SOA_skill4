@@ -1,0 +1,19 @@
+spring.application.name=accountmodule
+server.port=8083
+
+# Eureka
+eureka.client.service-url.defaultZone=http://localhost:9000/eureka/
+eureka.client.register-with-eureka=true
+eureka.client.fetch-registry=true
+
+eureka.client.healthcheck.enabled=true
+
+# PostgreSQL
+spring.datasource.driver-class-name=org.postgresql.Driver
+spring.datasource.url=jdbc:postgresql://localhost:5432/S3SKILL4
+spring.datasource.username=postgres
+spring.datasource.password=admin
+
+# JPA
+spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.PostgreSQLDialect
+spring.jpa.hibernate.ddl-auto=update

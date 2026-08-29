@@ -1,0 +1,40 @@
+package soa.security;
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+
+@Configuration
+public class SecurityConfig {
+
+    private final JwtFlter jwtFlter;
+
+    public SecurityConfig(JwtFlter jwtFlter) {
+        this.jwtFlter = jwtFlter;
+    }
+
+    @Bean
+    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+
+        http
+            .csrf(csrf -> csrf.disable())
+
+            .authorizeHttpRequests(auth -> auth
+                .requestMatchers(
+                    "/account/signup",
+                    "/account/login",
+                    "/actuator/health"
+                ).permitAll()
+                .anyRequest().authenticated()
+            )
+
+            .addFilterBefore(
+                jwtFlter,
+                UsernamePasswordAuthenticationFilter.class
+            );
+
+        return http.build();
+    }
+}

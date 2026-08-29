@@ -1,0 +1,7 @@
+spring.application.name=accountmodule
+
+server.port=8083
+
+# Disable default Spring Security login page
+spring.security.user.name=
+spring.security.user.password=

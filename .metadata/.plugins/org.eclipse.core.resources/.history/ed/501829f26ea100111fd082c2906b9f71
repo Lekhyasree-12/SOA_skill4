@@ -1,0 +1,40 @@
+package soa.service;
+
+import java.util.List;
+
+import org.springframework.stereotype.Service;
+
+import soa.model.Account;
+import soa.repo.AccountRepo;
+
+@Service
+public class AccountService {
+
+    private final AccountRepo accountRepo;
+
+    public AccountService(AccountRepo accountRepo) {
+        this.accountRepo = accountRepo;
+    }
+
+    public Account createAccount(Account account) {
+        return accountRepo.save(account);
+    }
+
+    public List<Account> getAllAccounts() {
+        return accountRepo.findAll();
+    }
+
+    public Account getAccount(String username) {
+        return accountRepo.findByUsername(username);
+    }
+
+    public boolean login(String username, String password) {
+        Account account = accountRepo.findByUsername(username);
+
+        if (account == null) {
+            return false;
+        }
+
+        return account.getPassword().equals(password);
+    }
+}

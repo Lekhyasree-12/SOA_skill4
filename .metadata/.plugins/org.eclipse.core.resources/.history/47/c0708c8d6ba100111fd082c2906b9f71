@@ -1,0 +1,60 @@
+package soa.controller;
+
+import org.springframework.web.bind.annotation.*;
+import soa.service.GatewayService;
+
+@RestController
+@RequestMapping("/gateway")
+public class GatewayController {
+
+    private final GatewayService gatewayService;
+
+    public GatewayController(GatewayService gatewayService) {
+        this.gatewayService = gatewayService;
+    }
+
+    // SIGNUP
+    @PostMapping("/signup")
+    public Object signup(@RequestBody String request) {
+
+        return gatewayService.invokePostService(
+                "signupmodule1",
+                "signup",
+                request
+        );
+    }
+
+    // LOGIN
+    @PostMapping("/login")
+    public Object login(@RequestBody String request) {
+
+        return gatewayService.invokePostService(
+                "loginmodule1",
+                "login",
+                request
+        );
+    }
+
+    // GET USER - Used by LoginModule
+    @GetMapping("/signup/{username}")
+    public Object getUser(@PathVariable String username) {
+
+        return gatewayService.invokeService(
+                "signupmodule1",
+                "signup/" + username
+        );
+    }
+
+    // ACCOUNT DETAILS
+    @GetMapping("/account/{username}")
+    public Object accountDetails(
+            @PathVariable String username,
+            @RequestHeader("Authorization") String token) {
+
+        return gatewayService.invokeServiceWithToken(
+                "accountmodule",
+                "account/" + username,
+                token
+        );
+    }
+}

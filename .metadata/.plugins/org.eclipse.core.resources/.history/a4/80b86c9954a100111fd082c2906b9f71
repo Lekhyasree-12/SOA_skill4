@@ -1,0 +1,18 @@
+package soa.service;
+
+import org.springframework.stereotype.Service;
+import soa.model.Account;
+
+@Service
+public class AccountService {
+
+    public Account getAccountDetails() {
+
+        return new Account(
+                "1234567890",
+                "Grishma Dadi",
+                "ABC Bank",
+                "₹2,45,000"
+        );
+    }
+}

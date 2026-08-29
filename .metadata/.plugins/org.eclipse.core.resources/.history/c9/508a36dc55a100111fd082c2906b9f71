@@ -1,0 +1,52 @@
+package soa.model;
+
+public class Account {
+
+    private String accountNumber;
+    private String customerName;
+    private String bankName;
+    private String balance;
+
+    public Account() {
+    }
+
+    public Account(String accountNumber, String customerName,
+                   String bankName, String balance) {
+        this.accountNumber = accountNumber;
+        this.customerName = customerName;
+        this.bankName = bankName;
+        this.balance = balance;
+    }
+
+    public String getAccountNumber() {
+        return accountNumber;
+    }
+
+    public void setAccountNumber(String accountNumber) {
+        this.accountNumber = accountNumber;
+    }
+
+    public String getCustomerName() {
+        return customerName;
+    }
+
+    public void setCustomerName(String customerName) {
+        this.customerName = customerName;
+    }
+
+    public String getBankName() {
+        return bankName;
+    }
+
+    public void setBankName(String bankName) {
+        this.bankName = bankName;
+    }
+
+    public String getBalance() {
+        return balance;
+    }
+
+    public void setBalance(String balance) {
+        this.balance = balance;
+    }
+}

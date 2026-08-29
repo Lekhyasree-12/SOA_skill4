@@ -1,0 +1,52 @@
+package soa.service;
+
+import java.util.HashMap;
+import java.util.Map;
+
+import org.springframework.stereotype.Service;
+
+import soa.security.JwtService;
+
+@Service
+public class AccountService {
+
+    JwtService JS;
+
+    public AccountService(JwtService JS) {
+        this.JS = JS;
+    }
+
+    public Object getAccountDetails(String token) {
+
+        Map<String, Object> response = new HashMap<>();
+
+        try {
+
+            // Validate JWT Token
+            if (!JS.validateToken(token)) {
+                response.put("code", 401);
+                response.put("message", "Invalid or Expired Token");
+                return response;
+            }
+
+            // Extract username from token
+            String username = JS.extractUsername(token);
+
+            // Dummy Banking Account Details
+            response.put("code", 200);
+            response.put("message", "Account Details Retrieved Successfully");
+            response.put("username", username);
+            response.put("accountNumber", "1234567890");
+            response.put("customerName", "Grishma Dadi");
+            response.put("bankName", "ABC Bank");
+            response.put("balance", "245000");
+
+        } catch (Exception e) {
+
+            response.put("code", 500);
+            response.put("message", "Account Error: " + e.getMessage());
+        }
+
+        return response;
+    }
+}

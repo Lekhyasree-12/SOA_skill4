@@ -1,0 +1,39 @@
+package soa.service;
+
+import org.springframework.stereotype.Service;
+
+import soa.model.Account;
+
+import java.util.ArrayList;
+import java.util.List;
+
+@Service
+public class AccountService {
+
+    private final List<Account> accounts = new ArrayList<>();
+
+    public Account createAccount(Account account) {
+        accounts.add(account);
+        return account;
+    }
+
+    public List<Account> getAllAccounts() {
+        return accounts;
+    }
+
+    public Account getAccountByUsername(String username) {
+        for (Account account : accounts) {
+            if (account.getUsername().equals(username)) {
+                return account;
+            }
+        }
+        return null;
+    }
+
+    public boolean validateLogin(String username, String password) {
+        Account account = getAccountByUsername(username);
+
+        return account != null &&
+               account.getPassword().equals(password);
+    }
+}

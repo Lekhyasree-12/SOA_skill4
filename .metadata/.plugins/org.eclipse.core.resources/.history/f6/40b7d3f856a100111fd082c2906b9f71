@@ -1,0 +1,11 @@
+spring.application.name=accountmodule
+
+server.port=8083
+
+# Disable default Spring Security login page
+spring.security.user.name=
+spring.security.user.password=
+
+eureka.client.service-url.defaultZone=http://localhost:9000/eureka/
+eureka.client.register-with-eureka=true
+eureka.client.fetch-registry=true

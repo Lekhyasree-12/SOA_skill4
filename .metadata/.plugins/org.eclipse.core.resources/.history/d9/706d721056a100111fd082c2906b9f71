@@ -1,0 +1,21 @@
+package soa.controller;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+import soa.model.Account;
+import soa.service.AccountService;
+
+@RestController
+@RequestMapping("/account")
+public class AccountController {
+
+    @Autowired
+    private AccountService accountService;
+
+    @GetMapping("/details")
+    public Account getDetails() {
+        return accountService.getAccountDetails();
+        }
+
+}

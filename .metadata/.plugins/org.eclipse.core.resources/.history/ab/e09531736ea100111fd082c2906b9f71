@@ -1,0 +1,32 @@
+package soa.service;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import org.springframework.stereotype.Service;
+
+import soa.model.Account;
+
+@Service
+public class AccountService {
+
+    private final List<Account> accounts =
+            new ArrayList<>();
+
+    public List<Account> getAllAccounts() {
+
+        return accounts;
+    }
+
+    public Account getAccount(String username) {
+
+        for (Account account : accounts) {
+
+            if (account.getUsername().equals(username)) {
+                return account;
+            }
+        }
+
+        return null;
+    }
+}

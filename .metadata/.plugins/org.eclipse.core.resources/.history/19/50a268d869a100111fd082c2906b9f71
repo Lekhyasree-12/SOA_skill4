@@ -1,0 +1,44 @@
+package soa.controller;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+import soa.service.GatewayService;
+
+@RestController
+@RequestMapping("/gateway")
+public class GatewayController {
+
+    @Autowired
+    private GatewayService gatewayService;
+
+    @PostMapping("/account/signup")
+    public Object signup(@RequestBody String request) {
+
+    	return gatewayService.invokePostService(
+    	        "ACCOUNTMODULE",
+    	        "account/signup",
+    	        request
+    	);
+    }
+
+    @PostMapping("/account/login")
+    public Object login(@RequestBody String request) {
+
+    	return gatewayService.invokePostService(
+    	        "ACCOUNTMODULE",
+    	        "account/login",
+    	        request
+    	);
+    }
+
+    @GetMapping("/account/details")
+    public Object details(
+            @RequestHeader("Authorization") String token) {
+
+        return gatewayService.invokeService(
+                "accountmodule",
+                "account/details"
+        );
+    }
+}
